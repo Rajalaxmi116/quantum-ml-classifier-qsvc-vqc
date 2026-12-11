@@ -1,42 +1,33 @@
-# Python Task 3 — Random Password Generator (Advanced Tier)
+# Quantum Machine Learning Classifier: QSVC and VQC (Qiskit)
 
-## Objective
-A GUI tool that generates strong, cryptographically secure passwords based
-on user-defined length and character-type criteria.
+Quantum Computing Virtual Internship (1M1B / IBM SkillsBuild), individual project.
+Author: Thandra Rajalaxmi, B.Tech CSE, SVPEC, Visakhapatnam.
 
-## Tech Stack
-- Python 3, `tkinter` (GUI)
-- `secrets` (cryptographically secure random generation)
-- `pyperclip` (clipboard integration)
+## What it does
+- Encodes classical data into qubits with a ZZ feature map.
+- QSVC: quantum kernel matrix K(xi, xj) = |<phi(xi)|phi(xj)>|^2 fed to a classical SVM.
+- VQC: feature map + RealAmplitudes ansatz trained with COBYLA.
+- Compares with Linear and RBF SVM on Moons, Circles (2 qubits) and Wine (4 qubits, PCA).
+- Verifies the kernel with compute-uncompute circuits on AerSimulator and studies depolarizing noise.
 
-## Features Implemented
-- [x] GUI with a spinbox for length and checkboxes for character types
-- [x] Uses `secrets` module (not `random`) for secure generation
-- [x] Password strength indicator (Weak / Medium / Strong) based on length
-      and character diversity
-- [x] Guaranteed at least one character from each selected type
-- [x] "Copy to Clipboard" button using `pyperclip` — also auto-copies on generation
-- [x] Option to exclude ambiguous characters (`0`, `O`, `l`, `1`, `I`)
-- [x] Session-only history of the last 5 generated passwords (not saved to disk)
-- [x] Input validation — minimum length 8, at least 2 character types required
+## Files
+- Quantum_ML_Classifier_QSVC_VQC.ipynb: notebook with outputs (open on GitHub or Google Colab)
+- qml_project.py: same code as a script
+- requirements.txt: Python libraries needed
 
-## How to Run
-```bash
+## Run
 pip install -r requirements.txt
-python password_generator.py
-```
-1. Set the desired length and tick the character types to include.
-2. Click **Generate Password** — the password is generated, shown, and
-   automatically copied to your clipboard.
-3. Use **Copy to Clipboard** any time to re-copy the currently shown password.
+python qml_project.py
+(about 30 seconds, simulators only, no real hardware)
 
-## Security Notes
-- The `secrets` module is used instead of `random` because it is designed
-  for cryptographic use cases such as password and token generation.
-- The password history list lives only in memory for the current session
-  and is cleared when the app closes — it is never written to disk.
+## Results (test accuracy)
+| Dataset | Linear SVM | RBF SVM | QSVC | VQC |
+|---|---|---|---|---|
+| Moons | 0.92 | 1.00 | 1.00 | 0.61 |
+| Circles | 0.44 | 1.00 | 1.00 | 0.89 |
+| Wine (4 qubits) | 1.00 | 1.00 | 1.00 | 0.95 |
 
-## Self-Sourcing References
-- Python documentation: `secrets` module (docs.python.org/3/library/secrets.html)
-- "Python tkinter password generator GUI" (YouTube)
-- "pyperclip Python tutorial"
+Test sets are small (36 to 39 points). The QSVC feature scale was chosen by 5-fold cross-validation on training data only.
+
+## Acknowledgements
+Based on Handbook Project 20, Qiskit and scikit-learn documentation. Built with AI assistance (Claude by Anthropic); I can explain the code and results.
