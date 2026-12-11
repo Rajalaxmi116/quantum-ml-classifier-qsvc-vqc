@@ -1,0 +1,7 @@
+qiskit>=2.0
+qiskit-aer
+scikit-learn
+scipy
+numpy
+matplotlib
+pylatexenc
